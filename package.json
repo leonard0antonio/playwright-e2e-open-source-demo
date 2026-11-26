@@ -1,0 +1,32 @@
+{
+  "name": "playwright-e2e-demo",
+  "version": "1.0.0",
+  "description": "Professional Playwright test automation project with TypeScript, POM, ESLint, Prettier, dotenv, Faker.js, and Allure reporting",
+  "keywords": [],
+  "license": "MIT",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "allure generate ./allure-results --clean",
+    "report:pdf": "allure generate ./allure-results --clean && pandoc -s -o report.pdf ./allure-html/print.html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "typescript": "^5.4.0",
+    "ts-node": "^10.9.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.0.0",
+    "dotenv": "^16.4.0",
+    "faker-js": "^8.4.1",
+    "allure-commandline": "^2.2.0",
+    "allure-playwright": "^2.2.0",
+    "pandoc": "^3.0.0"
+  }
+}
