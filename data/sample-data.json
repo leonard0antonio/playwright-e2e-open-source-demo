@@ -1,0 +1,16 @@
+{
+  "user": {
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "phone": "123-456-7890",
+    "address": {
+      "street": "123 Main St",
+      "city": "Anytown",
+      "zip": "12345"
+    }
+  },
+  "testData": {
+    "searchTerm": "playwright",
+    "expectedResults": 5
+  }
+}
