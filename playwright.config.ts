@@ -1,31 +1,31 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
-  testDir: './tests',
-  // Reporters: list for terminal, html for web report, allure for Allure report
+  testDir: "./tests",
+  fullyParallel: true,
+  retries: 1, // Tenta de novo se o site do OrangeHRM der erro de rede
+  timeout: 60000,
+
+  // Configuração de Relatórios Limpos
   reporter: [
-    ['list'],
-    ['html', { outputFolder: 'playwright-report', open: 'never' }],
-    ['allure-playwright', { outputFolder: 'allure-results' }]
+    ["list"], // Mostra o progresso no terminal
+    ["html", { open: "never", outputFolder: "playwright-report" }], // Gera o HTML que virará PDF
   ],
-  use: {
-    baseURL: 'https://opensource-demo.orangehrmlive.com',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
-    trace: 'on-first-retry',
+
+  expect: {
+    timeout: 15000, // Dá ao Playwright até 15 segundos para encontrar elementos na tela
   },
+
+  use: {
+    baseURL: "https://opensource-demo.orangehrmlive.com",
+    trace: "on-first-retry", // Grava logs completos se falhar
+    // Não usamos screenshot 'on' aqui porque vamos tirar fotos manuais a cada passo do teste!
+  },
+
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
     },
   ],
-  // Retry failed tests once
-  retries: 1,
-  // Timeout for each test
-  timeout: 60000,
-  // Expect timeout
-  expect: {
-    timeout: 10000,
-  },
 });
