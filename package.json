@@ -1,32 +1,25 @@
 {
-  "name": "playwright-e2e-demo",
+  "name": "playwright-e2e-open-source-demo",
   "version": "1.0.0",
-  "description": "Professional Playwright test automation project with TypeScript, POM, ESLint, Prettier, dotenv, Faker.js, and Allure reporting",
-  "keywords": [],
-  "license": "MIT",
-  "author": "",
-  "type": "commonjs",
+  "description": "",
   "main": "index.js",
-  "directories": {
-    "test": "tests"
-  },
   "scripts": {
-    "test": "playwright test",
-    "test:headed": "playwright test --headed",
-    "test:debug": "playwright test --debug",
-    "report": "allure generate ./allure-results --clean -o ./allure-report",
-    "report:open": "allure open ./allure-report",
-    "report:pdf": "playwright test --reporter=html && npx playwright show-report --host=0.0.0.0 --port=9323"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leonard0antonio/playwright-e2e-open-source-demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/leonard0antonio/playwright-e2e-open-source-demo/issues"
+  },
+  "homepage": "https://github.com/leonard0antonio/playwright-e2e-open-source-demo#readme",
   "devDependencies": {
-    "@playwright/test": "^1.40.0",
-    "typescript": "^5.4.0",
-    "ts-node": "^10.9.0",
-    "eslint": "^8.57.0",
-    "prettier": "^3.0.0",
-    "dotenv": "^16.4.0",
-    "@faker-js/faker": "^8.4.1",
-    "allure-commandline": "^2.2.0",
-    "allure-playwright": "^2.2.0"
+    "@playwright/test": "^1.65.1",
+    "typescript": "^7.0.2"
   }
 }
